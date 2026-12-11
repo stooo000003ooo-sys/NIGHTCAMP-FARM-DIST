@@ -1,9 +1,9 @@
 {
   "name": "NIGHTCAMP FARM BOT",
   "channel": "stable",
-  "latestVersion": "0.4.2",
+  "latestVersion": "0.4.3",
   "minVersion": "0.4.0",
-  "releaseNotes": "เพิ่ม HUD แบบลากย้ายและจำตำแหน่งได้ พร้อมทดลองใช้ Dash ของเกมระหว่างเดินด้วยระบบ Travel เดิม; ไม่มี auto reload",
+  "releaseNotes": "เพิ่มปุ่มย่อ/ขยาย HUD ให้เหลือไอคอนเล็กโดยไม่หยุดบอท พร้อมคงการลากย้ายและจำตำแหน่ง; ไม่มี auto reload",
   "releasePage": "https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js",
   "publishedAt": "2026-12-11"
 }
