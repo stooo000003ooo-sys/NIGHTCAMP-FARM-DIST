@@ -10,6 +10,7 @@ on:
     types: [published]
   workflow_dispatch:
 
+# Telegram connection verification trigger
 permissions:
   contents: read
 
