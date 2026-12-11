@@ -1,0 +1,60 @@
+name: Public Distribution Update → Telegram
+
+on:
+  push:
+    branches:
+      - 'main'
+    tags:
+      - 'v*'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build update notification
+        id: message
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          COMMIT_SHA: ${{ github.sha }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message || github.event.release.name || 'Manual monitor check' }}
+          SERVER_URL: ${{ github.server_url }}
+        run: |
+          {
+            echo "text<<NC_TELEGRAM_EOF"
+            echo "NIGHTCAMP UPDATE MONITOR"
+            echo "Repository: ${REPOSITORY}"
+            echo "Event: ${EVENT_NAME}"
+            echo "Branch/Tag: ${REF_NAME}"
+            echo "By: ${ACTOR}"
+            echo "Commit: ${COMMIT_SHA}"
+            echo "Change: ${COMMIT_MESSAGE}"
+            echo "ตรวจพบการเปลี่ยนแปลงบน GitHub แล้ว — โปรดตรวจสอบผลทดสอบจริงแยกต่างหาก"
+            echo "${SERVER_URL}/${REPOSITORY}/commit/${COMMIT_SHA}"
+            echo "NC_TELEGRAM_EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Send Telegram notification
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MESSAGE: ${{ steps.message.outputs.text }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::notice::Telegram is not connected yet. Add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID repository secrets."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            --request POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}" \
+            --data "disable_web_page_preview=true"
