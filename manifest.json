@@ -1,9 +1,9 @@
 {
   "name": "NIGHTCAMP FARM BOT",
   "channel": "stable",
-  "latestVersion": "0.4.7",
+  "latestVersion": "0.4.8",
   "minVersion": "0.4.0",
-  "releaseNotes": "ทดสอบแจ้งเตือนอัปเดตจาก v0.4.6 เป็น v0.4.7; ตรวจ Manifest ทันทีเมื่อเปิดหน้าเกมและทุก 30 วินาที",
+  "releaseNotes": "เพิ่มข้อความ Pop-up แจ้งเวอร์ชันใหม่แบบจาง ๆ ไม่บังเกมและไม่บังคับ F5; จุดแดงยังคงแสดงจนโหลดหน้าเกมใหม่",
   "releasePage": "https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js",
   "publishedAt": "2026-12-11"
 }
