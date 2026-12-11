@@ -3,7 +3,7 @@
   "channel": "stable",
   "latestVersion": "0.4.6",
   "minVersion": "0.4.0",
-  "releaseNotes": "ทดสอบระบบแจ้งเตือนอัปเดต: manifest 0.4.6 (ไม่มีการเปลี่ยนไฟล์บอท)",
+  "releaseNotes": "ตรวจ Manifest ทันทีเมื่อเปิดหน้าเกม และตรวจซ้ำทุก 30 วินาที",
   "releasePage": "https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js",
   "publishedAt": "2026-12-11"
 }
