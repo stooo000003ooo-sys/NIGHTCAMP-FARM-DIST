@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NIGHTCAMP FARM BOT - AUTO ASSISTANT
 // @namespace    nightcamp.bot.tools
-// @version      0.4.1
+// @version      0.4.2
 // @updateURL    https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js
 // @downloadURL  https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js
 // @description  Supervises the game's free AUTO; native movement and recovery integrations are pending verification.
@@ -13,7 +13,7 @@
 
 (() => {
   'use strict';
-  const GUARD = '__NC_FARM_ASSISTANT_V041__';
+  const GUARD = '__NC_FARM_ASSISTANT_V042__';
   if (window.top !== window.self || window[GUARD]) return;
   window[GUARD] = true;
   const bootAt = Date.now();
@@ -23,18 +23,64 @@
   };
 
   function init() {
-    if (!gameReady() || document.getElementById('nc-farm-assistant-v041')) return;
+    if (!gameReady() || document.getElementById('nc-farm-assistant-v042')) return;
     const panel = document.createElement('section');
-    panel.id = 'nc-farm-assistant-v041';
-    panel.innerHTML = '<header><div class="brand"><span class="mark">N</span><span><b>NIGHTCAMP</b><small>FARM ASSISTANT · 0.4.1</small></span></div><button class="update-dot" type="button" title="ตรวจพบเวอร์ชันใหม่" aria-label="มีอัปเดตใหม่" hidden></button><button class="close">×</button></header><div class="settings"><div class="caption">การทำงาน</div><label><input class="auto" type="checkbox" checked><span>ใช้ AUTO ฟรีของเกม</span></label><div class="feature"><i>↗</i><span><b>เดิน + Dash</b><small>รอเชื่อมคำสั่งจริงของเกม</small></span><em>รอเชื่อม</em></div><div class="feature"><i>⤴</i><span><b>ฟื้นตัวและวาร์ปกลับ</b><small>ใช้ปุ่มและเมนูวาร์ปของเกม</small></span><em>รอเชื่อม</em></div></div><div class="status"><i></i><span>พร้อมทำงาน</span></div><div class="detail">เกมจัดการต่อสู้และเก็บไอเทมเอง</div><div class="actions"><button class="run">เริ่มดูแล AUTO</button><button class="stop" disabled>หยุด</button><button class="report">คัดลอกรายงาน</button></div><footer>ทำงานเมื่อกดเริ่มเท่านั้น · หยุดได้ทุกเวลา</footer>';
+    panel.id = 'nc-farm-assistant-v042';
+    panel.innerHTML = '<header><div class="brand"><span class="mark">N</span><span><b>NIGHTCAMP</b><small>FARM ASSISTANT · 0.4.2</small></span></div><button class="update-dot" type="button" title="ตรวจพบเวอร์ชันใหม่" aria-label="มีอัปเดตใหม่" hidden></button><button class="close">×</button></header><div class="settings"><div class="caption">การทำงาน</div><label><input class="auto" type="checkbox" checked><span>ใช้ AUTO ฟรีของเกม</span></label><div class="feature"><i>↗</i><span><b>เดิน + Dash</b><small>ช่วย Dash ระหว่างเดินด้วยคำสั่งเกม</small></span><em>ทดลอง</em></div><div class="feature"><i>⤴</i><span><b>ฟื้นตัวและวาร์ปกลับ</b><small>ใช้ปุ่มและเมนูวาร์ปของเกม</small></span><em>รอเชื่อม</em></div></div><div class="status"><i></i><span>พร้อมทำงาน</span></div><div class="detail">เกมจัดการต่อสู้และเก็บไอเทมเอง</div><div class="actions"><button class="run">เริ่มดูแล AUTO</button><button class="stop" disabled>หยุด</button><button class="report">คัดลอกรายงาน</button></div><footer>ทำงานเมื่อกดเริ่มเท่านั้น · หยุดได้ทุกเวลา</footer>';
     const style = document.createElement('style');
-    style.textContent = '#nc-farm-assistant-v041{position:fixed;z-index:2147483647;right:16px;bottom:16px;width:286px;color:#e8edf4;background:rgba(17,25,36,.94);border:1px solid rgba(153,177,198,.24);border-radius:13px;box-shadow:0 12px 34px #0007;backdrop-filter:blur(13px);font:12px/1.45 Inter,system-ui,sans-serif;overflow:hidden}#nc-farm-assistant-v041 header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(110deg,#283b4c,#1c2938);border-bottom:1px solid #ffffff12}#nc-farm-assistant-v041 .brand{display:flex;align-items:center;gap:9px;letter-spacing:.05em}#nc-farm-assistant-v041 .mark{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:linear-gradient(145deg,#7aa9b2,#3f6979);font-weight:800}#nc-farm-assistant-v041 .brand b,#nc-farm-assistant-v041 .brand small{display:block}#nc-farm-assistant-v041 .brand b{font-size:11px}#nc-farm-assistant-v041 .brand small{font-size:9px;color:#93a8ba;letter-spacing:.1em}#nc-farm-assistant-v041 button{border:1px solid #ffffff12;border-radius:7px;padding:7px 9px;color:#eaf1f7;background:#34485c;cursor:pointer;font:600 11px system-ui}#nc-farm-assistant-v041 button:disabled{opacity:.4;cursor:not-allowed}#nc-farm-assistant-v041 .close{border:0;background:transparent;font-size:19px;color:#aab8c6;padding:0 4px}#nc-farm-assistant-v041 .settings{padding:11px 12px 9px;border-bottom:1px solid #ffffff0d}#nc-farm-assistant-v041 .caption{font-size:10px;font-weight:700;color:#91a8bb;letter-spacing:.1em;margin-bottom:8px}#nc-farm-assistant-v041 label{display:flex;align-items:center;gap:8px;color:#e1e9f0}#nc-farm-assistant-v041 input{accent-color:#79b2a0;width:14px;height:14px;margin:0}#nc-farm-assistant-v041 .feature{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff0d}#nc-farm-assistant-v041 .feature i{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#293a4a;color:#9fc4c3;font-style:normal;font-size:15px}#nc-farm-assistant-v041 .feature span{flex:1}#nc-farm-assistant-v041 .feature b,#nc-farm-assistant-v041 .feature small{display:block}#nc-farm-assistant-v041 .feature b{font-size:11px}#nc-farm-assistant-v041 .feature small{font-size:9px;color:#8498aa}#nc-farm-assistant-v041 .feature em{font-style:normal;font-size:9px;color:#d3b77d}#nc-farm-assistant-v041 .status{display:flex;align-items:center;gap:8px;padding:11px 12px 3px;color:#a9d9c0;font-weight:650}#nc-farm-assistant-v041 .status i{width:7px;height:7px;border-radius:50%;background:#70bd91;box-shadow:0 0 8px #70bd9166}#nc-farm-assistant-v041 .detail{padding:2px 12px 10px;color:#9eafc1;font-size:10px;min-height:14px}#nc-farm-assistant-v041 .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 12px 10px}#nc-farm-assistant-v041 .run{grid-column:1/-1;background:linear-gradient(100deg,#397b69,#356b65);padding:9px}#nc-farm-assistant-v041 .stop{background:#63414a}#nc-farm-assistant-v041 .report{background:#293949;color:#c0ccda}#nc-farm-assistant-v041 footer{padding:0 12px 10px;text-align:center;color:#74899d;font-size:9px}@media(max-width:480px){#nc-farm-assistant-v041{right:8px;bottom:8px;width:min(286px,calc(100vw - 16px))}}';
-    style.textContent += '#nc-farm-assistant-v041 .update-dot{width:10px;height:10px;min-width:10px;padding:0;border:0;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 0 #ff4d5e99;animation:ncUpdatePulse 1.15s infinite;margin-left:auto;margin-right:9px}#nc-farm-assistant-v041 .update-dot[hidden]{display:none}@keyframes ncUpdatePulse{0%{box-shadow:0 0 0 0 #ff4d5e99;opacity:1}70%{box-shadow:0 0 0 7px #ff4d5e00;opacity:.75}100%{box-shadow:0 0 0 0 #ff4d5e00;opacity:1}}#nc-update-dialog{position:fixed;z-index:2147483647;right:20px;bottom:20px;width:min(320px,calc(100vw - 32px));padding:14px;border:1px solid #ffffff26;border-radius:12px;background:#172333;color:#edf4fa;box-shadow:0 12px 36px #0009;font:12px/1.5 system-ui,sans-serif}#nc-update-dialog b{display:block;margin-bottom:5px;font-size:13px}#nc-update-dialog p{margin:0 0 12px;color:#b8c7d5}#nc-update-dialog .buttons{display:flex;gap:8px}#nc-update-dialog button{flex:1;padding:8px;border:0;border-radius:7px;background:#397b69;color:white;font-weight:700;cursor:pointer}#nc-update-dialog .later{background:#34485c}';
+    style.textContent = '#nc-farm-assistant-v042{position:fixed;z-index:2147483647;right:16px;bottom:16px;width:286px;color:#e8edf4;background:rgba(17,25,36,.94);border:1px solid rgba(153,177,198,.24);border-radius:13px;box-shadow:0 12px 34px #0007;backdrop-filter:blur(13px);font:12px/1.45 Inter,system-ui,sans-serif;overflow:hidden}#nc-farm-assistant-v042 header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:linear-gradient(110deg,#283b4c,#1c2938);border-bottom:1px solid #ffffff12}#nc-farm-assistant-v042 .brand{display:flex;align-items:center;gap:9px;letter-spacing:.05em}#nc-farm-assistant-v042 .mark{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:linear-gradient(145deg,#7aa9b2,#3f6979);font-weight:800}#nc-farm-assistant-v042 .brand b,#nc-farm-assistant-v042 .brand small{display:block}#nc-farm-assistant-v042 .brand b{font-size:11px}#nc-farm-assistant-v042 .brand small{font-size:9px;color:#93a8ba;letter-spacing:.1em}#nc-farm-assistant-v042 button{border:1px solid #ffffff12;border-radius:7px;padding:7px 9px;color:#eaf1f7;background:#34485c;cursor:pointer;font:600 11px system-ui}#nc-farm-assistant-v042 button:disabled{opacity:.4;cursor:not-allowed}#nc-farm-assistant-v042 .close{border:0;background:transparent;font-size:19px;color:#aab8c6;padding:0 4px}#nc-farm-assistant-v042 .settings{padding:11px 12px 9px;border-bottom:1px solid #ffffff0d}#nc-farm-assistant-v042 .caption{font-size:10px;font-weight:700;color:#91a8bb;letter-spacing:.1em;margin-bottom:8px}#nc-farm-assistant-v042 label{display:flex;align-items:center;gap:8px;color:#e1e9f0}#nc-farm-assistant-v042 input{accent-color:#79b2a0;width:14px;height:14px;margin:0}#nc-farm-assistant-v042 .feature{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff0d}#nc-farm-assistant-v042 .feature i{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;background:#293a4a;color:#9fc4c3;font-style:normal;font-size:15px}#nc-farm-assistant-v042 .feature span{flex:1}#nc-farm-assistant-v042 .feature b,#nc-farm-assistant-v042 .feature small{display:block}#nc-farm-assistant-v042 .feature b{font-size:11px}#nc-farm-assistant-v042 .feature small{font-size:9px;color:#8498aa}#nc-farm-assistant-v042 .feature em{font-style:normal;font-size:9px;color:#d3b77d}#nc-farm-assistant-v042 .status{display:flex;align-items:center;gap:8px;padding:11px 12px 3px;color:#a9d9c0;font-weight:650}#nc-farm-assistant-v042 .status i{width:7px;height:7px;border-radius:50%;background:#70bd91;box-shadow:0 0 8px #70bd9166}#nc-farm-assistant-v042 .detail{padding:2px 12px 10px;color:#9eafc1;font-size:10px;min-height:14px}#nc-farm-assistant-v042 .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 12px 10px}#nc-farm-assistant-v042 .run{grid-column:1/-1;background:linear-gradient(100deg,#397b69,#356b65);padding:9px}#nc-farm-assistant-v042 .stop{background:#63414a}#nc-farm-assistant-v042 .report{background:#293949;color:#c0ccda}#nc-farm-assistant-v042 footer{padding:0 12px 10px;text-align:center;color:#74899d;font-size:9px}@media(max-width:480px){#nc-farm-assistant-v042{right:8px;bottom:8px;width:min(286px,calc(100vw - 16px))}}';
+    style.textContent += '#nc-farm-assistant-v042 header{user-select:none}#nc-farm-assistant-v042 .update-dot{width:10px;height:10px;min-width:10px;padding:0;border:0;border-radius:50%;background:#ff4d5e;box-shadow:0 0 0 0 #ff4d5e99;animation:ncUpdatePulse 1.15s infinite;margin-left:auto;margin-right:9px}#nc-farm-assistant-v042 .update-dot[hidden]{display:none}@keyframes ncUpdatePulse{0%{box-shadow:0 0 0 0 #ff4d5e99;opacity:1}70%{box-shadow:0 0 0 7px #ff4d5e00;opacity:.75}100%{box-shadow:0 0 0 0 #ff4d5e00;opacity:1}}#nc-update-dialog{position:fixed;z-index:2147483647;right:20px;bottom:20px;width:min(320px,calc(100vw - 32px));padding:14px;border:1px solid #ffffff26;border-radius:12px;background:#172333;color:#edf4fa;box-shadow:0 12px 36px #0009;font:12px/1.5 system-ui,sans-serif}#nc-update-dialog b{display:block;margin-bottom:5px;font-size:13px}#nc-update-dialog p{margin:0 0 12px;color:#b8c7d5}#nc-update-dialog .buttons{display:flex;gap:8px}#nc-update-dialog button{flex:1;padding:8px;border:0;border-radius:7px;background:#397b69;color:white;font-weight:700;cursor:pointer}#nc-update-dialog .later{background:#34485c}';
     document.head.appendChild(style);
     document.body.appendChild(panel);
     const $ = s => panel.querySelector(s);
+    const DRAG_KEY = 'nc-farm-assistant-position-v042';
+    const dragHeader = panel.querySelector('header');
+    const clampPanel = (left, top) => ({
+      left: Math.max(4, Math.min(window.innerWidth - panel.offsetWidth - 4, left)),
+      top: Math.max(4, Math.min(window.innerHeight - panel.offsetHeight - 4, top))
+    });
+    try {
+      const saved = JSON.parse(localStorage.getItem(DRAG_KEY) || 'null');
+      if (saved && Number.isFinite(saved.left) && Number.isFinite(saved.top)) {
+        const pos = clampPanel(saved.left, saved.top);
+        panel.style.left = pos.left + 'px'; panel.style.top = pos.top + 'px';
+        panel.style.right = 'auto'; panel.style.bottom = 'auto';
+      }
+    } catch (_) {}
+    let dragState = null;
+    dragHeader.style.cursor = 'move';
+    dragHeader.style.touchAction = 'none';
+    dragHeader.addEventListener('pointerdown', event => {
+      if (event.target.closest('button')) return;
+      const rect = panel.getBoundingClientRect();
+      dragState = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
+      try { dragHeader.setPointerCapture(event.pointerId); } catch (_) {}
+      event.preventDefault();
+    });
+    dragHeader.addEventListener('pointermove', event => {
+      if (!dragState) return;
+      const pos = clampPanel(dragState.left + event.clientX - dragState.x, dragState.top + event.clientY - dragState.y);
+      panel.style.left = pos.left + 'px'; panel.style.top = pos.top + 'px';
+      panel.style.right = 'auto'; panel.style.bottom = 'auto';
+    });
+    const endDrag = () => {
+      if (!dragState) return;
+      dragState = null;
+      try {
+        const rect = panel.getBoundingClientRect();
+        localStorage.setItem(DRAG_KEY, JSON.stringify({left:rect.left,top:rect.top}));
+      } catch (_) {}
+    };
+    dragHeader.addEventListener('pointerup', endDrag);
+    dragHeader.addEventListener('pointercancel', endDrag);
+    window.addEventListener('resize', () => {
+      if (panel.isConnected && panel.style.left !== '') {
+        const rect = panel.getBoundingClientRect(), pos = clampPanel(rect.left, rect.top);
+        panel.style.left = pos.left + 'px'; panel.style.top = pos.top + 'px';
+      }
+    });
     const UPDATE_MANIFEST = 'https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/manifest.json';
-    const CURRENT_VERSION = '0.4.1';
+    const CURRENT_VERSION = '0.4.2';
     let updateDialog = null;
     const newerVersion = (a,b) => {
       const aa=String(a||'0').split('.').map(x=>parseInt(x,10)||0), bb=String(b||'0').split('.').map(x=>parseInt(x,10)||0);
@@ -64,7 +110,7 @@
     };
     checkForUpdate();
     const updateCheckTimer=setInterval(checkForUpdate,10*60*1000);
-    let active = false, timer = null, autoWasOn = false, lastAuto = null, autoOffSince = 0;
+    let active = false, timer = null, autoWasOn = false, lastAuto = null, autoOffSince = 0, travelWasOn = false, lastDashPress = 0, dashRequestedByBot = false;
     const events = [];
     const N = () => window.NC;
     const show = (a,b) => { $('.status span').textContent=a; $('.detail').textContent=b||''; };
@@ -77,13 +123,15 @@
     };
     const report = () => {
       const n=N(), p=n&&n.game&&n.game.player;
-      return {tool:'NIGHTCAMP FARM BOT',version:'0.4.1',capturedAt:new Date().toISOString(),active,autoOn:!!(n&&n.Auto&&n.Auto.on),player:p?{x:p.x,y:p.y}:null,
+      return {tool:'NIGHTCAMP FARM BOT',version:'0.4.2',capturedAt:new Date().toISOString(),active,autoOn:!!(n&&n.Auto&&n.Auto.on),player:p?{x:p.x,y:p.y}:null,
         playerRelevantKeys:p?Object.keys(p).filter(k=>/dead|alive|hp|health|state|move|dash|attack|action/i.test(k)).slice(0,60):[],
-        apiNames:n?{auto:Object.keys(n.Auto||{}).filter(k=>/toggle|on|attack|counter|retaliat/i.test(k)),travel:Object.keys(n.Travel||{}).filter(k=>/go|stop|path|target|dash|move/i.test(k)),clickMove:Object.keys(n.ClickMove||{}).filter(k=>/go|move|stop/i.test(k)),map:Object.keys(n).filter(k=>/map|warp|teleport|respawn|revive|dash/i.test(k))}:null,events:events.slice(-60)};
+        dash:n&&n.game&&n.game.player?{cooldown:Number(n.game.player.cd&&n.game.player.cd.dash)||0,want:!!(n.DASH&&n.DASH.want)}:null,travel:n&&n.Travel?{on:!!n.Travel.on,target:n.Travel.target||null}:null,apiNames:n?{auto:Object.keys(n.Auto||{}).filter(k=>/toggle|on|attack|counter|retaliat/i.test(k)),travel:Object.keys(n.Travel||{}).filter(k=>/go|stop|path|target|dash|move/i.test(k)),clickMove:Object.keys(n.ClickMove||{}).filter(k=>/go|move|stop/i.test(k)),dash:Object.keys(n.DASH||{}).filter(k=>/press|cdOf|view/i.test(k)),map:Object.keys(n).filter(k=>/map|warp|teleport|respawn|revive|dash/i.test(k))}:null,events:events.slice(-60)};
     };
     const stop = why => {
       if(timer) clearInterval(timer); timer=null; active=false;
       const n=N();
+      if(dashRequestedByBot && n && n.DASH) { n.DASH.want=false; dashRequestedByBot=false; }
+      if(n&&n.Travel&&n.Travel.on&&typeof n.Travel.stop==='function') { try { n.Travel.stop('หยุดตามคำสั่งผู้เล่น'); } catch(e) { log('travel_stop_error',String(e)); } }
       if(n&&n.Auto&&typeof n.Auto.toggle==='function'&&!!n.Auto.on!==autoWasOn) setAuto(autoWasOn);
       $('.run').disabled=false; $('.stop').disabled=true; show('หยุดแล้ว',why||'หยุดตามคำสั่งผู้เล่น'); log('stopped',why||'user');
     };
@@ -92,8 +140,28 @@
       if(!n||!n.game||!n.game.player||!n.Online||!n.Online.snap) { show('ข้อมูลเกมไม่พร้อม','หยุดตรวจสอบเพื่อความปลอดภัย'); log('game_context_missing','poll'); stop('ข้อมูลเกมไม่พร้อม'); return; }
       const on=!!(n.Auto&&n.Auto.on);
       if(on!==lastAuto) { log('auto_state_changed',on?'ON':'OFF'); lastAuto=on; }
-      if(on) { autoOffSince=0; show('AUTO กำลังทำงาน','ปล่อยให้เกมต่อสู้และเก็บไอเทมตามระบบของเกม'); }
-      else { if(!autoOffSince) autoOffSince=Date.now(); const sec=Math.floor((Date.now()-autoOffSince)/1000); show('AUTO หยุดทำงาน',sec>5?'หยุดมา '+sec+' วินาที · ตรวจสอบสถานะเกม':'กำลังตรวจสอบการเปลี่ยนสถานะ'); }
+      const p=n.game.player, travel=n.Travel, traveling=!!(travel&&travel.on&&travel.target);
+      if(traveling) {
+        travelWasOn=true;
+        const moving=!!p.moving, dash=n.DASH;
+        const dashCd=Number(p.cd&&p.cd.dash)||0;
+        if(moving && dash && typeof dash.press==='function' && dashCd<=0 && !dash.want && Date.now()-lastDashPress>1200) {
+          try { dash.press(); lastDashPress=Date.now(); dashRequestedByBot=true; log('dash_requested','native DASH.press during native Travel'); }
+          catch(e) { log('dash_request_error',String(e)); }
+        }
+        show('กำลังเดินตามคำสั่งเกม', 'Dash ช่วยระหว่างเดิน · คูลดาวน์ '+(dashCd>0?dashCd.toFixed(1)+' วิ':'พร้อม'));
+      } else {
+        if(travelWasOn) {
+          travelWasOn=false;
+          if(active && $('.auto').checked) {
+            const restored=setAuto(true);
+            log('travel_finished',restored?'AUTO restored':'AUTO restore failed');
+          }
+          if(dashRequestedByBot && n.DASH) { n.DASH.want=false; dashRequestedByBot=false; }
+        }
+        if(on) { autoOffSince=0; show('AUTO กำลังทำงาน','ปล่อยให้เกมต่อสู้และเก็บไอเทมตามระบบของเกม'); }
+        else { if(!autoOffSince) autoOffSince=Date.now(); const sec=Math.floor((Date.now()-autoOffSince)/1000); show('AUTO หยุดทำงาน',sec>5?'หยุดมา '+sec+' วินาที · ตรวจสอบสถานะเกม':'กำลังตรวจสอบการเปลี่ยนสถานะ'); }
+      }
     };
     $('.run').addEventListener('click',()=>{
       if(active)return;
@@ -114,7 +182,7 @@
       catch(e){show('คัดลอกไม่สำเร็จ',String(e));}
     });
     show('พร้อมทำงาน','กดเริ่มเพื่อเปิด AUTO ฟรีและตรวจสถานะ');
-    console.info('[NIGHTCAMP FARM BOT] v0.4.1 ready; no loot walking or combat automation.');
+    console.info('[NIGHTCAMP FARM BOT] v0.4.2 ready; native Travel Dash assist enabled only while native Travel is active.');
   }
 
   const poll=setInterval(()=>{
