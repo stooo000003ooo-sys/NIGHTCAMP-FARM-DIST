@@ -3,7 +3,7 @@
   "channel": "stable",
   "latestVersion": "0.4.1",
   "minVersion": "0.4.0",
-  "releaseNotes": "เพิ่มตัวตรวจสอบเวอร์ชันและจุดแจ้งเตือนบน HUD; ไม่รีโหลดหน้าเกมอัตโนมัติ",
-  "releasePage": "https://github.com/stooo000003ooo-sys/NIGHTCAMP-BOT/blob/work/loot-test-prototype/tools/NIGHTCAMP_FARM_BOT.user.js",
+  "releaseNotes": "เผยแพร่ไฟล์ userscript สำหรับ Tampermonkey; แจ้งเตือนอัปเดตบน HUD และไม่รีโหลดหน้าเกมอัตโนมัติ",
+  "releasePage": "https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js",
   "publishedAt": "2026-12-11"
 }
