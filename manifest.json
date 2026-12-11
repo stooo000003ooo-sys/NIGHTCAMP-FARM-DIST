@@ -1,0 +1,9 @@
+{
+  "name": "NIGHTCAMP FARM BOT",
+  "channel": "stable",
+  "latestVersion": "0.4.1",
+  "minVersion": "0.4.0",
+  "releaseNotes": "เพิ่มตัวตรวจสอบเวอร์ชันและจุดแจ้งเตือนบน HUD; ไม่รีโหลดหน้าเกมอัตโนมัติ",
+  "releasePage": "https://github.com/stooo000003ooo-sys/NIGHTCAMP-BOT/blob/work/loot-test-prototype/tools/NIGHTCAMP_FARM_BOT.user.js",
+  "publishedAt": "2026-12-11"
+}
