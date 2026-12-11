@@ -1,6 +1,9 @@
 name: Website Change Monitor → Telegram
 
 on:
+  push:
+    paths:
+      - '.github/workflows/website-monitor.yml'
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
