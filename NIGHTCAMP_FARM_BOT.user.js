@@ -4,7 +4,7 @@
 // @version      0.4.2
 // @updateURL    https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js
 // @downloadURL  https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js
-// @description  Supervises the game's free AUTO; native movement and recovery integrations are pending verification.
+// @description  Supervises free AUTO and assists native Dash only during the game's active Travel movement; recovery remains pending.
 // @match        https://play.nightcamp.app/*
 // @run-at       document-idle
 // @noframes
