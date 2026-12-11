@@ -1,9 +1,9 @@
 {
   "name": "NIGHTCAMP FARM BOT",
   "channel": "stable",
-  "latestVersion": "0.4.1",
+  "latestVersion": "0.4.2",
   "minVersion": "0.4.0",
-  "releaseNotes": "เผยแพร่ไฟล์ userscript สำหรับ Tampermonkey; แจ้งเตือนอัปเดตบน HUD และไม่รีโหลดหน้าเกมอัตโนมัติ",
+  "releaseNotes": "เพิ่ม HUD แบบลากย้ายและจำตำแหน่งได้ พร้อมทดลองใช้ Dash ของเกมระหว่างเดินด้วยระบบ Travel เดิม; ไม่มี auto reload",
   "releasePage": "https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js",
   "publishedAt": "2026-12-11"
 }
