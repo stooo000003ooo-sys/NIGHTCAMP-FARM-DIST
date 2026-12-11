@@ -1,0 +1,79 @@
+name: Website Change Monitor → Telegram
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restore previous website fingerprint
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/nightcamp-site-monitor
+          key: nightcamp-site-monitor-
+          restore-keys: |
+            nightcamp-site-monitor-
+
+      - name: Check NIGHTCAMP game website
+        id: check
+        env:
+          TARGET_URL: https://play.nightcamp.app/
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/nightcamp-site-monitor
+          curl --fail --location --silent --show-error --max-time 30 \
+            --user-agent "NIGHTCAMP-UPDATE-MONITOR/1.0" \
+            "$TARGET_URL" -o /tmp/nightcamp-site-monitor/page.html
+          HASH="$(sha256sum /tmp/nightcamp-site-monitor/page.html | cut -d' ' -f1)"
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+          if [ -f /tmp/nightcamp-site-monitor/previous.sha256 ]; then
+            OLD="$(cat /tmp/nightcamp-site-monitor/previous.sha256)"
+            if [ "$OLD" = "$HASH" ]; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              echo "Website content unchanged."
+            else
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "Website HTML changed."
+            fi
+          else
+            echo "changed=baseline" >> "$GITHUB_OUTPUT"
+            echo "Initial baseline saved; no alert for first observation."
+          fi
+          printf '%s' "$HASH" > /tmp/nightcamp-site-monitor/previous.sha256
+
+      - name: Save current website fingerprint
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/nightcamp-site-monitor
+          key: nightcamp-site-monitor-${{ steps.check.outputs.hash }}
+
+      - name: Notify Telegram when website changes
+        if: steps.check.outputs.changed == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TARGET_URL: https://play.nightcamp.app/
+          HASH: ${{ steps.check.outputs.hash }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::error::Telegram secrets are missing."
+            exit 1
+          fi
+          MESSAGE="NIGHTCAMP WEBSITE MONITOR
+พบการเปลี่ยนแปลงหน้าเว็บไซต์เกม
+URL: $TARGET_URL
+SHA256: $HASH
+หมายเหตุ: ตรวจพบ HTML เปลี่ยนแปลง ยังไม่ยืนยันว่าเป็นการอัปเดตฟีเจอร์หรือระบบเกม"
+          curl --fail --silent --show-error --request POST \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=${MESSAGE}" \
+            --data "disable_web_page_preview=true"
