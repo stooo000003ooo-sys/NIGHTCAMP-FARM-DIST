@@ -1,9 +1,9 @@
 {
   "name": "NIGHTCAMP FARM BOT",
   "channel": "stable",
-  "latestVersion": "0.4.8",
+  "latestVersion": "0.4.9",
   "minVersion": "0.4.0",
-  "releaseNotes": "เพิ่มข้อความ Pop-up แจ้งเวอร์ชันใหม่แบบจาง ๆ ไม่บังเกมและไม่บังคับ F5; จุดแดงยังคงแสดงจนโหลดหน้าเกมใหม่",
+  "releaseNotes": "เผยแพร่อัตโนมัติจาก NIGHTCAMP-BOT work/loot-test-prototype; commit 24a0b875b08c",
   "releasePage": "https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js",
   "publishedAt": "2026-12-11"
 }

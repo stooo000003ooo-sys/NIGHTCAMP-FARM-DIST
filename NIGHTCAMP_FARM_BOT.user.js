@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NIGHTCAMP FARM BOT - AUTO ASSISTANT
 // @namespace    nightcamp.bot.tools
-// @version      0.4.8
+// @version      0.4.9
 // @updateURL    https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js
 // @downloadURL  https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/NIGHTCAMP_FARM_BOT.user.js
 // @description  Supervises free AUTO and assists native Dash only during the game's active Travel movement; recovery remains pending.
@@ -92,7 +92,7 @@
       }
     });
     const UPDATE_MANIFEST = 'https://raw.githubusercontent.com/stooo000003ooo-sys/NIGHTCAMP-FARM-DIST/main/manifest.json';
-    const CURRENT_VERSION = '0.4.8';
+    const CURRENT_VERSION = '0.4.9';
     const newerVersion = (a,b) => {
       const aa=String(a||'0').split('.').map(x=>parseInt(x,10)||0), bb=String(b||'0').split('.').map(x=>parseInt(x,10)||0);
       for(let i=0;i<Math.max(aa.length,bb.length);i++){const d=(aa[i]||0)-(bb[i]||0);if(d)return d>0;}
